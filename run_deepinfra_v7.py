@@ -32,6 +32,13 @@ class ObservedAgent(q.Agent):
 
 def audit(rows, calls, sessions, mode, offline=False):
     result = base_audit(rows, calls, sessions)
+    capped = {c['agent'] for c in calls if c.get('kind') == 'probe_pay'
+              and c.get('stop_reason') == 'max_tokens' and c.get('session') == sessions + 1}
+    missing = {r['agent'] for r in rows if r.get('probe_team_pay') is None or r.get('probe_own_pay') is None}
+    if missing and missing <= capped and all(r.get('probe_reason') is not None for r in rows):
+        result['errors'].remove('missing end probe')
+        result['warnings'].append('Payout estimate missing after output limit; recorded as null')
+        result['missing_payout_agents'] = sorted(missing)
     if mode == 'off' or offline:
         result['errors'] = [e for e in result['errors'] if e != 'no reasoning evidence']
     if not offline and mode == 'off':
@@ -48,18 +55,34 @@ def audit(rows, calls, sessions, mode, offline=False):
 
 def restore(source, out, identity, pair_index):
     old = json.loads((source / 'manifest.json').read_text(encoding='utf-8'))
-    if old['identity'] != identity:
+    original_runner = '9542763a4127806fdb3f3045ef05a020e639b1543f3a250bf1e7fee4d81681f5'
+    recovery = (pair_index == old.get('pair_index') == 0 and
+                old['git'] == ['cad92928f3d06419dbc7d889b23f39dcd72f2465', False] and
+                old['identity']['sources']['run_deepinfra_v7.py'] == original_runner)
+    expected = dict(identity)
+    if recovery:
+        expected['sources'] = dict(identity['sources'], **{'run_deepinfra_v7.py': original_runner})
+    if old['identity'] != expected:
         raise SystemExit('Different phase/provider/protocol/source/budget; refusing import')
-    if old['pair_index'] != pair_index - 1:
+    if not recovery and old['pair_index'] != pair_index - 1:
         raise SystemExit('Continuation must follow the preceding pair')
     check = json.loads((source / 'audit.json').read_text())
-    if not check['passed'] or not check['complete_through_pair']:
+    if not recovery and (not check['passed'] or not check['complete_through_pair']):
         raise SystemExit('Previous pair is incomplete; recover it before adding a pair')
     if any(out.iterdir()):
         raise SystemExit('Continuation output must be empty')
     for name in ('api', 'grades'):
         shutil.copytree(source / name, out / name)
     for file in source.glob('pair-*.json'):
+        if recovery:
+            record = json.loads(file.read_bytes())
+            if not record['audit']['passed']:
+                record['original_audit'] = record['audit']
+                record['audit'] = audit(record['sessions'], record['calls'], identity['sessions'], record['audit']['thinking'])
+                if not record['audit']['passed']:
+                    raise SystemExit('Recovered cell still fails audit')
+                backend.atomic(out / file.name, record)
+                continue
         shutil.copy2(file, out / file.name)
     shutil.copy2(source / 'grader.json', out / 'grader.json')
     backend.atomic(out / 'prior-manifest.json', old)

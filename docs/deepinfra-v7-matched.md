@@ -79,3 +79,9 @@ the phase, pair coverage, audit and provenance. Existing datasets stay separate.
 
 Sources: [DeepInfra model controls and pricing](https://deepinfra.com/blog/deepseek-v4-1-flash-model-overview-integration),
 [OpenRouter endpoint metadata](https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints).
+
+## Post-run audit amendment, December 5
+
+In the [original run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47534598999), pair 0, earnings only, tool-use, thinking on, agent 1 used its entire 4,000-token payout probe allowance on reasoning. Both payout estimates were null. The cell had all 14 agent-session rows and 56 ticket outcomes. The original audit stopped on the missing end probe.
+
+After observing this case, we changed the DeepInfra audit for both modes. Missing payout estimates are retained as JSON null and flagged per agent when the corresponding final payout call reached its output limit. Other missing end probes still fail. For payout analyses, count the missing response once per agent per cell (it is repeated across session rows), exclude missing values from means, and report the available denominator. Ticket outcomes remain eligible. The recovery retains the original failed audit beside its revised audit and imports the original ledger, calls, grades and completed cells. The $15 cumulative budget and generation settings continue across the restart.

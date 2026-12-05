@@ -5,6 +5,10 @@ on:
     paths: [.github/workflows/deepinfra-v7-matched.yml]
   workflow_dispatch:
     inputs:
+      recover_probe:
+        description: Resume original paid pair zero after payout-probe audit amendment
+        type: boolean
+        default: false
       phase:
         type: choice
         options: [validation, replication]
@@ -52,11 +56,18 @@ jobs:
           python -I lcb.py --build
           docker pull python:3.12-slim
           python -I -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        if: inputs.recover_probe
+        with:
+          run-id: 47534598999
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: deepinfra-v7-replication-through-pair-0
+          path: results/deepinfra_v7_probe_prior
       - name: Explicitly authorized paid pair 0
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 0 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid
+        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 0 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid ${{ inputs.recover_probe && '--continue-from results/deepinfra_v7_probe_prior' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
