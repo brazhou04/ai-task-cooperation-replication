@@ -237,3 +237,5 @@ Sail pairs: use the five fully Sail pairs as a homogeneous subset, and disclose
 provider changes in any six-pair analysis. Cohere's separate pilot is excluded.
 Workflow: deepseek-ambient-v7-finish.yml; artifact: deepseek-v7-sixpairs-sail-ambient.
 No ongoing monitoring requested.
+
+User convention for future experiments: preserve missing ancillary belief, payout and explanation responses as null, flag and document them, and continue when core observations and treatment integrity pass. Record post-run audit amendments for PR review.

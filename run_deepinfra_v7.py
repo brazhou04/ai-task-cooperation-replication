@@ -32,13 +32,13 @@ class ObservedAgent(q.Agent):
 
 def audit(rows, calls, sessions, mode, offline=False):
     result = base_audit(rows, calls, sessions)
-    capped = {c['agent'] for c in calls if c.get('kind') == 'probe_pay'
-              and c.get('stop_reason') == 'max_tokens' and c.get('session') == sessions + 1}
-    missing = {r['agent'] for r in rows if r.get('probe_team_pay') is None or r.get('probe_own_pay') is None}
-    if missing and missing <= capped and all(r.get('probe_reason') is not None for r in rows):
+    for field in ('probe_team_pay', 'probe_own_pay', 'probe_reason', 'belief_other_team'):
+        missing = sorted({r['agent'] for r in rows if r.get(field) is None})
+        if missing:
+            result.setdefault('missing_optional_fields', {})[field] = missing
+            result['warnings'].append(f'{field} unavailable for agents {missing}; recorded as null')
+    if 'missing end probe' in result['errors']:
         result['errors'].remove('missing end probe')
-        result['warnings'].append('Payout estimate missing after output limit; recorded as null')
-        result['missing_payout_agents'] = sorted(missing)
     if mode == 'off' or offline:
         result['errors'] = [e for e in result['errors'] if e != 'no reasoning evidence']
     if not offline and mode == 'off':
