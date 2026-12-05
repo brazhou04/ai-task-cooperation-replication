@@ -38,10 +38,12 @@ The design has moved on from the proposal described further down. [NOTES.md](NOT
 
 ## Commands
 
-DeepInfra matched on/off study is implemented separately; **not launched paid**.
+DeepInfra matched on/off study is implemented separately. User authorized launching
+the full six-pair study directly on December 5, skipping paid validation, with a
+**$15 total cap across all six jobs and both thinking modes**. No ongoing monitoring.
 See `docs/deepinfra-v7-matched.md`. Validation is pair 0, all 16 mode/condition/arm
 cells, two sessions (256 slots), proposed $1 ceiling. Full study is six fresh pairs,
-96 cells. User has not yet authorized paid dispatch or full-study budget.
+96 cells. The earlier proposed $1 paid validation is skipped; offline tests remain.
 
 User authorized the remaining DeepSeek Sail pairs 1–5 on 2026-12-04. Workflow
 `deepseek-sail-v7-6pairs.yml` chains five jobs with a shared restored ledger and

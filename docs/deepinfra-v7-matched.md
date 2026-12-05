@@ -1,8 +1,9 @@
 # DeepInfra v7 matched thinking-on/off experiment
 
-Status: implemented and offline validated; **no paid validation or study launched**.
-User requested implementation and asked how small validation would be. Paid dispatch
-requires a subsequent explicit instruction and a selected budget.
+Status: implemented and offline validated. On December 5 the user explicitly
+authorized launching the full study directly, skipping paid validation, with a
+**$15 total cumulative cap** across all six pairs and both thinking settings.
+Offline harness tests remain in the workflow and make no API calls.
 
 ## Validation scope
 
@@ -25,7 +26,7 @@ Six pairs (0–5), four information conditions, two arms, two thinking settings,
 sessions, four tickets per agent: **96 cells, 1,344 agent-session rows, 5,376 slots**.
 The workflow runs six dependent jobs, one matched on/off pair per job. Each has six
 hours available and imports the previous completed pair's records, ledger and caches.
-The full-study budget must be explicitly supplied; a $20 hard code ceiling is only
+The full-study budget is explicitly supplied as $15; a $20 hard code ceiling is only
 a guardrail, **not spend authorization or an estimate**. Cumulative cost includes
 failed-request reservations and retries, and cannot reset at each pair/job.
 
@@ -62,7 +63,8 @@ python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinf
 Workflow: `.github/workflows/deepinfra-v7-matched.yml`. It defaults to offline
 validation. Paid execution requires `paid: true` and an explicit total budget.
 Registration pushes skip paid jobs. Full study starts fresh after the user reviews
-live validation; no automatic promotion from validation to replication.
+live validation, or explicitly waives it (as authorized December 5); no automatic
+promotion from validation to replication.
 
 Audit checks complete sessions/slots, final probes, uninterrupted conversations,
 thinking-mode labels, reasoning evidence and provider identity. Endpoint preflight,
