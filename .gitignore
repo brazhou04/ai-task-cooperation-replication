@@ -232,3 +232,6 @@ data/livecodebench/
 results/qwen_v7*/
 
 results/deepseek_v7*/
+
+# Separate DeepInfra matched experiment artifacts.
+results/deepinfra_v7*/
