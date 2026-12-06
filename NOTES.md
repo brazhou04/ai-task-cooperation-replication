@@ -4,7 +4,7 @@
 
 This file is the source of truth for the design and the results. Update it when a decision changes. Last updated 2026-11-27.
 
-The [v7 replication analysis](docs/v7-replication-analysis.md) reports the matched DeepInfra study, the six-pair Sail/Ambient thinking-on study, and the one-pair Qwen and Cohere pilots.
+The [v7 replication analysis](docs/v7-replications/results.md) reports the matched DeepInfra study, the six-pair Sail/Ambient thinking-on study, and the one-pair Qwen and Cohere pilots.
 
 ## Qwen replication work (2026-12-03)
 

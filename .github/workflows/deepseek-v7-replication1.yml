@@ -2,7 +2,7 @@ name: DeepSeek v7 first replication ($5 total cap)
 on:
   workflow_dispatch:
   push:
-    branches: [codex/qwen38-v7-replication]
+    branches: [codex/v7-deepseek-qwen-replications]
     paths: [.github/workflows/deepseek-v7-replication1.yml]
 permissions:
   contents: read

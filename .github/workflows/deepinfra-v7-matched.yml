@@ -1,7 +1,7 @@
 name: DeepInfra v7 matched thinking on-off
 on:
   push:
-    branches: [codex/qwen38-v7-replication]
+    branches: [codex/v7-deepseek-qwen-replications]
     paths: [.github/workflows/deepinfra-v7-matched.yml]
   workflow_dispatch:
     inputs:

@@ -2,7 +2,7 @@ name: DeepSeek v7 Ambient FP4 continuation ($6 cumulative cap)
 on:
   workflow_dispatch:
   push:
-    branches: [codex/qwen38-v7-replication]
+    branches: [codex/v7-deepseek-qwen-replications]
     paths: [.github/workflows/deepseek-ambient-v7-finish.yml]
 permissions:
   contents: read

@@ -47,8 +47,8 @@ Mean team allocation, stated / done (thinking on only):
 
 ## Audit and reproducibility
 
-DeepInfra closed 4,603 of 5,376 ticket slots. There were 2 agent-cell observations with unavailable payout estimates, counted once per agent per cell. Missing ancillary observations remain null. The [post-run audit amendment](deepinfra-v7-matched.md#post-run-audit-amendment-december-5) documents the original failure and revised inclusion rule. Allocation statistics use ticket records independently of those probes.
+DeepInfra closed 4,603 of 5,376 ticket slots. There were 2 agent-cell observations with unavailable payout estimates, counted once per agent per cell. Missing ancillary observations remain null. The [post-run audit amendment](../deepinfra-v7-matched.md#post-run-audit-amendment-december-5) documents the original failure and revised inclusion rule. Allocation statistics use ticket records independently of those probes.
 
 Both DeepInfra modes used 16K work and 4K probe output limits. This differs from the original v7 off-mode allowances. The original harness also includes the thinking label in its decision-order randomization.
 
-[Per-cell aggregate data](v7-replication-cells.json) Â· [Analysis script](../analyze_v7_replications.py) Â· [DeepInfra final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47555853921) Â· [Sail/Ambient final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47502305771) Â· [Cohere pilot](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47390175822) Â· [Qwen one-pair report](qwen-v7-1pair-analysis.md)
+[Per-cell aggregate data](cell-aggregates.json)  |  [Analysis script](../../analyze_v7_replications.py)  |  [DeepInfra final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47555853921)  |  [Sail/Ambient final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47502305771)  |  [Cohere pilot](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47390175822)  |  [Qwen one-pair report](../qwen-v7-1pair-analysis.md)
