@@ -9,10 +9,10 @@ The [v7 replication analysis](docs/v7-replications/results.md) reports the match
 ## Qwen replication work (2026-12-03)
 
 Thinking-on-only v7 replication implementation and free-endpoint smoke are tracked
-in [docs/qwen-v7-replication.md](docs/qwen-v7-replication.md). This is separate from
+in [docs/v7-replications/qwen-v7-replication.md](docs/v7-replications/qwen-v7-replication.md). This is separate from
 the original completed Luna/Haiku data. Qwen pair 0 is now complete across all eight
 cells, thinking on only; the other five pairs have not been run. See the
-[1-pair descriptive analysis](docs/qwen-v7-1pair-analysis.md) and
+[1-pair descriptive analysis](docs/v7-replications/qwen-v7-1pair-analysis.md) and
 `openrouter_replication/export_qwen_v7_1pair.py` for v7-compatible exports explicitly named `1pair`.
 
 ## 1. Start here

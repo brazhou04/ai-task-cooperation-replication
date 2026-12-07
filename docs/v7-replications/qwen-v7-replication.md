@@ -165,8 +165,8 @@ real-model stages were consequently skipped. This is a blocked live smoke, not
 successful evidence of Qwen behavior or compatibility. The nine dataset-dependent
 tests remain unverified in this run. No full experiment was launched.
 
-Public endpoint evidence is preserved in `docs/diagnostics/qwen38-free-endpoints.json`
-and `docs/diagnostics/qwen38-free-availability.json`; the workflow artifact also
+Public endpoint evidence is preserved in `docs/v7-replications/diagnostics/qwen38-free-endpoints.json`
+and `docs/v7-replications/diagnostics/qwen38-free-availability.json`; the workflow artifact also
 contains all offline-smoke records. Resume requires the exact free endpoint to
 become available with the required capabilities. Paid fallback remains disabled.
 
@@ -214,7 +214,7 @@ truncations. The 12 saved agent-session rows contain 48 filled slots (42 closed,
 failed). These are partial failed-attempt data, not a completed seven-session sample.
 Final belief and payout/reason probes are missing. Raw logs remain in the workflow
 artifact and the local results/qwen_v7_paid_attempt1 directory; the compact public
-summary is docs/diagnostics/qwen38-paid-attempt1-summary.json.
+summary is docs/v7-replications/diagnostics/qwen38-paid-attempt1-summary.json.
 
 Diagnosis found identical reasoning text in both reasoning and reasoning_details
 on every historical assistant message. OpenRouter documents these as alternative

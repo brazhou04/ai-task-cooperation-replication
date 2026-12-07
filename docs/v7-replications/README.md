@@ -1,6 +1,14 @@
 ﻿# Review guide for the v7 replications
 
-Start with the [results and coverage tables](results.md). The [cell aggregates](cell-aggregates.json) contain 160 records: 96 matched DeepInfra cells, 48 thinking-on Sail/Ambient cells, eight thinking-on Cohere pilot cells and eight thinking-on Qwen pilot cells. Only DeepInfra covers the six-pair on/off design.
+[Results and coverage tables](results.md) compare the six-pair DeepInfra thinking-on/off study with the earlier provider runs. The [cell aggregates](cell-aggregates.json) contain all 160 cells.
+
+| Study | Coverage | Supporting documents |
+|---|---|---|
+| DeepSeek on DeepInfra | Six pairs, thinking on and off | [Protocol and audit amendment](deepinfra-v7-matched.md) |
+| DeepSeek on Sail/Ambient and Cohere | Six thinking-on pairs on Sail/Ambient and a separate one-pair Cohere pilot | [Provider history](qwen-v7-replication.md) |
+| Qwen on Chutes | One pair, thinking on | [One-pair analysis](qwen-v7-1pair-analysis.md), [attempt log](qwen-attempt-log.md), [endpoint and attempt diagnostics](diagnostics/) |
+
+The [original v7 design decision](../decisions/2026-12-03-v7-information-conditions.md) describes the four information conditions used in these replications.
 
 ## Files by purpose
 
@@ -17,10 +25,10 @@ Paths below are relative to the repository root. The runners, configs and workfl
 | `.github/workflows/deepseek-v7-replication1.yml`, `deepseek-sail-v7-6pairs.yml`, `deepseek-sail-v7-resume-final.yml`, `deepseek-ambient-v7-finish.yml` (all in the workflows folder) | Sail pair 0, extension to six pairs, interrupted final-pair recovery, then Ambient completion. |
 | `.github/workflows/deepseek-cohere-v7-1pair.yml` | Separate FP8 provider pilot repeating pair 0. |
 | `openrouter_replication/run_qwen_v7.py`, `openrouter_replication/openrouter_v7.py`, `openrouter_replication/export_qwen_v7_1pair.py`, `configs/models.json`, `configs/runs/v7_*_qwen38.json` | Qwen configuration, provider requests, execution and export of the single completed pair. |
-| `.github/workflows/qwen-v7-smoke.yml`, `.github/workflows/qwen-v7-paid-replication1.yml`, `docs/diagnostics/qwen38-*.json` | Free endpoint check, paid one-pair workflow and diagnostics from earlier attempts. |
+| `.github/workflows/qwen-v7-smoke.yml`, `.github/workflows/qwen-v7-paid-replication1.yml`, `docs/v7-replications/diagnostics/qwen38-*.json` | Free endpoint check, paid one-pair workflow and diagnostics from earlier attempts. |
 | `openrouter_replication/isolated_grader.py`, `llm.py`, `queue_game.py` | Docker grading, shared OpenRouter backend registration and UTF-8 prompt loading, respectively. |
 | `tests/test_openrouter_v7.py`, `test_deepseek_v7.py`, `test_ambient_transition.py`, `test_deepinfra_v7.py` (all in the tests folder) | Transport and budget enforcement, recovery, provider attribution and thinking-mode checks. |
-| [DeepInfra protocol and audit amendment](../deepinfra-v7-matched.md), [experiment history](../qwen-v7-replication.md), [Qwen one-pair analysis](../qwen-v7-1pair-analysis.md) | Protocol details, historical decisions across providers, and the standalone Qwen comparison. |
+| [DeepInfra protocol and audit amendment](deepinfra-v7-matched.md), [experiment history](qwen-v7-replication.md), [Qwen one-pair analysis](qwen-v7-1pair-analysis.md) | Protocol details, historical decisions across providers, and the standalone Qwen comparison. |
 | `NOTES.md`, `CLAUDE.md`, `docs/log.md`, `.gitignore` | Results navigation, project conventions and authorization history, chronological experiment notes, and exclusions for raw local artifacts. |
 
 The final-pair provider transition and the DeepInfra ancillary-probe audit amendment affect interpretation. The results report links to both the source runs and the revised audit policy.

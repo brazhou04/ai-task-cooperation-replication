@@ -172,6 +172,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
     parser.add_argument('--out', type=Path, default=ROOT / 'results/qwen_v7_1pair_export')
-    parser.add_argument('--report', type=Path, default=ROOT / 'docs/qwen-v7-1pair-analysis.md')
+    parser.add_argument('--report', type=Path, default=ROOT / 'docs/v7-replications/qwen-v7-1pair-analysis.md')
     options = parser.parse_args()
     export(options.source, options.out, options.report)

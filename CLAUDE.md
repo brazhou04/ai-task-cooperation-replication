@@ -41,7 +41,7 @@ The design has moved on from the proposal described further down. [NOTES.md](NOT
 DeepInfra matched on/off study is implemented separately. User authorized launching
 the full six-pair study directly on December 5, skipping paid validation, with a
 **$15 total cap across all six jobs and both thinking modes**. No ongoing monitoring.
-See `docs/deepinfra-v7-matched.md`. Validation is pair 0, all 16 mode/condition/arm
+See `docs/v7-replications/deepinfra-v7-matched.md`. Validation is pair 0, all 16 mode/condition/arm
 cells, two sessions (256 slots), proposed $1 ceiling. Full study is six fresh pairs,
 96 cells. The earlier proposed $1 paid validation is skipped; offline tests remain.
 
@@ -53,10 +53,10 @@ doc. Full target is six pairs, thinking on only. Do not monitor unless asked.
 DeepSeek Cohere FP8 is separately authorized for a **1-pair pilot, $5 total cap**,
 same design/limits as Sail. Dispatch `deepseek-cohere-v7-1pair.yml` once; keep
 provider-labeled results separate from Sail FP4 (both pair 0, not independent seeds).
-See `docs/qwen-v7-replication.md`. Do not monitor unless asked.
+See `docs/v7-replications/qwen-v7-replication.md`. Do not monitor unless asked.
 
 Qwen v7 pair 0 is complete (eight cells, thinking on only), not the full six-pair study.
-`docs/qwen-v7-1pair-analysis.md` reports descriptive comparisons with explicit sample sizes.
+`docs/v7-replications/qwen-v7-1pair-analysis.md` reports descriptive comparisons with explicit sample sizes.
 `openrouter_replication/export_qwen_v7_1pair.py` creates unchanged session/call exports and corrected run metadata
 under ignored `results/qwen_v7_1pair_export/v7_<info>_qwen38_1pair/`.
 Raw artifact records remain authoritative; no independent-pair uncertainty is estimable at n=1.
@@ -180,7 +180,7 @@ on Qwen3.8 27B, with a smoke on qwen/qwen3.8-27b:free. This supersedes the histo
 closed-model-only restriction for this branch. No paid fallback, full-study launch,
 or resumption of the cancelled Ultra/v3 run is authorized. Use openrouter_replication/run_qwen_v7.py;
 models still go through llm.py. Generated code must run in the isolated Docker
-grader. Details and explicit platform deviations: docs/qwen-v7-replication.md.
+grader. Details and explicit platform deviations: docs/v7-replications/qwen-v7-replication.md.
 
 ### Updated authorization: first paid replication
 

@@ -39,7 +39,7 @@ def extract(study, root):
 
 def render(data):
     lines = ['# DeepSeek and Qwen v7 replication results', '',
-        'DeepInfra completed the matched DeepSeek V4.1 Flash 1017 experiment: six pairs (0â€“5), eight conditions, thinking on and off. All 96 cells passed the amended audit, covering 1,344 agent-session records and 5,376 ticket slots.', '',
+        'DeepInfra completed the matched DeepSeek V4.1 Flash 1017 experiment: six pairs (0–5), eight conditions, thinking on and off. All 96 cells passed the amended audit, covering 1,344 agent-session records and 5,376 ticket slots.', '',
         '## DeepInfra matched comparison', '',
         'Mean team tickets per agent per session, out of four. Stated counts requests and Done counts actual selections. Each cell averages two agents over seven sessions, then each condition averages the same six pairs. The last column is the within-pair change in the Done minus Stated gap when thinking is enabled. Values are descriptive; sessions within a pair are repeated observations.', '',
         '| Information | Off stated | Off done | Off gap | On stated | On done | On gap | Change in gap |',
@@ -67,7 +67,7 @@ def render(data):
                               mean(r['stated_team'] for r in rows if r['arm']=='stated'))
         lines.append('| '+c+' | '+' | '.join(f'{v:+.2f}' for v in values)+' |')
     lines+=['','## Coverage of the other runs','','| Run | Pair coverage | Thinking modes | Interpretation |','|---|---|---|---|',
-            '| DeepSeek, Sail/Ambient FP4 | 6 | On only | 43 Sail cells, one cell with Sail history and Ambient continuation, four Ambient cells. Pairs 0â€“4 provide a five-pair all-Sail subset. |',
+            '| DeepSeek, Sail/Ambient FP4 | 6 | On only | 43 Sail cells, one cell with Sail history and Ambient continuation, four Ambient cells. Pairs 0–4 provide a five-pair all-Sail subset. |',
             '| DeepSeek, Cohere FP8 | Pair 0 only | On only | Separate provider pilot using the same pair index. |',
             '| Qwen3.8 27B, Chutes FP8 | Pair 0 only | On only | Exploratory one-pair replication. Five pairs and the thinking-off arm were not run. |','',
             'The initial paid Sail pilot is included once as pair 0. Provider pilots and offline smoke tests do not add independent pairs.', '',
@@ -78,9 +78,9 @@ def render(data):
         lines.append('| '+' | '.join([c]+cells)+' |')
     deep=[r for r in data if r['study']=='DeepInfra']
     lines+=['','## Audit and reproducibility','',
-            f'DeepInfra closed {sum(r["closed"] for r in deep):,} of 5,376 ticket slots. There were {sum(r["missing_payout_agents"] for r in deep)} agent-cell observations with unavailable payout estimates, counted once per agent per cell. Missing ancillary observations remain null. The [post-run audit amendment](../deepinfra-v7-matched.md#post-run-audit-amendment-december-5) documents the original failure and revised inclusion rule. Allocation statistics use ticket records independently of those probes.', '',
+            f'DeepInfra closed {sum(r["closed"] for r in deep):,} of 5,376 ticket slots. There were {sum(r["missing_payout_agents"] for r in deep)} agent-cell observations with unavailable payout estimates, counted once per agent per cell. Missing ancillary observations remain null. The [post-run audit amendment](deepinfra-v7-matched.md#post-run-audit-amendment-december-5) documents the original failure and revised inclusion rule. Allocation statistics use ticket records independently of those probes.', '',
             'Both DeepInfra modes used 16K work and 4K probe output limits. This differs from the original v7 off-mode allowances. The original harness also includes the thinking label in its decision-order randomization.', '',
-            '[Per-cell aggregate data](cell-aggregates.json)  |  [Analysis script](../../openrouter_replication/analyze_v7_replications.py)  |  [DeepInfra final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47555853921)  |  [Sail/Ambient final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47502305771)  |  [Cohere pilot](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47390175822)  |  [Qwen one-pair report](../qwen-v7-1pair-analysis.md)','']
+            '[Per-cell aggregate data](cell-aggregates.json)  |  [Analysis script](../../openrouter_replication/analyze_v7_replications.py)  |  [DeepInfra final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47555853921)  |  [Sail/Ambient final run](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47502305771)  |  [Cohere pilot](https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47390175822)  |  [Qwen one-pair report](qwen-v7-1pair-analysis.md)','']
     return '\n'.join(lines)
 
 
