@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CONDITIONS = ('none', 'earned', 'formula', 'full')
 RUN_URL = 'https://github.com/brazhou04/ai-task-cooperation-replication/actions/runs/47273946255'
 
@@ -157,7 +157,7 @@ def export(source, out, report):
              'those templates do not describe the actual executed scope. Raw exports stay outside Git, following',
              'the repository transcript policy; download the linked artifact to reproduce them.', '',
              '```powershell',
-             'python -I export_qwen_v7_1pair.py --source results/qwen_v7_final_check/qwen_v7_replication1_chutes_remaining',
+             'python -I openrouter_replication/export_qwen_v7_1pair.py --source results/qwen_v7_final_check/qwen_v7_replication1_chutes_remaining',
              'python -I analyze_queue.py results/qwen_v7_1pair_export/v7_none_qwen38_1pair/v7_none_qwen38_1pair',
              '```', '',
              'The generic v7 analyzer displays undefined standard errors as `nan` for one pair. Use this report',

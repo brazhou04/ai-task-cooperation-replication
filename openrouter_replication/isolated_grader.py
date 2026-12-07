@@ -2,7 +2,7 @@
 import json, os, secrets, shutil, subprocess
 from pathlib import Path
 import lcb
-from openrouter_v7 import atomic, digest
+from openrouter_replication.openrouter_v7 import atomic, digest
 
 class Grader:
     def __init__(self, cache, image='python:3.12-slim'):

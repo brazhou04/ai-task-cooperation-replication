@@ -28,10 +28,10 @@ jobs:
       - name: Offline tests
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
+          python -I openrouter_replication/run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
       - name: Pinned paid provider availability gate
         run: |
-          python -c "from openrouter_v7 import Client; Client('results/qwen_v7_replication1_chutes_remaining/api', 1200, paid=True, budget=8.09, provider='chutes/fp8').preflight()"
+          python -c "from openrouter_replication.openrouter_v7 import Client; Client('results/qwen_v7_replication1_chutes_remaining/api', 1200, paid=True, budget=8.09, provider='chutes/fp8').preflight()"
       - name: Prepare original tickets and isolated grader
         run: |
           mkdir -p data/livecodebench
@@ -40,12 +40,12 @@ jobs:
           python -I lcb.py --build
           sha256sum data/livecodebench/test*.jsonl > results/qwen_v7_replication1_chutes_remaining/dataset-sha256.txt
           docker pull python:3.12-slim
-          python -c "from isolated_grader import Grader; Grader('results/qwen_v7_replication1_chutes_remaining/grades').validate()"
+          python -c "from openrouter_replication.isolated_grader import Grader; Grader('results/qwen_v7_replication1_chutes_remaining/grades').validate()"
           python -I -m unittest discover -s tests -v
       - name: First replication - seven sessions, all eight cells
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_qwen_v7.py --initial-replication --paid-run --provider chutes/fp8 --budget 8.09 --out results/qwen_v7_replication1_chutes_remaining --request-limit 1200 --continue-from results/qwen_v7_previous_continuation/qwen_v7_replication1_chutes_remaining
+        run: python -I openrouter_replication/run_qwen_v7.py --initial-replication --paid-run --provider chutes/fp8 --budget 8.09 --out results/qwen_v7_replication1_chutes_remaining --request-limit 1200 --continue-from results/qwen_v7_previous_continuation/qwen_v7_replication1_chutes_remaining
       - uses: actions/upload-artifact@v4
         if: always()
         with:

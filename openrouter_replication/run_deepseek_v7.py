@@ -1,7 +1,7 @@
 """Run the separately budgeted DeepSeek v7 first replication."""
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import argparse
 import datetime
@@ -9,9 +9,10 @@ import json
 from types import SimpleNamespace
 import lcb
 import llm
+from openrouter_replication import manifest_source
 import queue_game as q
-import openrouter_deepseek_v7 as backend
-from isolated_grader import Grader
+from openrouter_replication import openrouter_deepseek_v7 as backend
+from openrouter_replication.isolated_grader import Grader
 
 CONDITIONS = ('none', 'earned', 'formula', 'full')
 ORIGINAL_AGENT = q.Agent
@@ -153,7 +154,7 @@ def main():
     identity = {'configs': configs, 'sessions': sessions, 'pairs': pairs, 'offline': args.offline,
                 'actual_model': selected_model, 'paid_run': args.paid_run, 'budget': args.budget,
                 'provider': args.provider if args.paid_run else None,
-                'sources': {p: backend.digest((ROOT / p).read_text(encoding='utf-8')) for p in sources},
+                'sources': {p: backend.digest(manifest_source(p).read_text(encoding='utf-8')) for p in sources},
                 'tickets': backend.digest(pool)}
     manifest = out / 'manifest.json'
     if manifest.exists():
@@ -171,9 +172,9 @@ def main():
         llm.check_ready(selected_model)
         if args.continue_from:
             if args.switch_ambient:
-                import switch_deepseek_ambient_v7 as recovery
+                from openrouter_replication import switch_deepseek_ambient_v7 as recovery
             else:
-                import resume_deepseek_v7 as recovery
+                from openrouter_replication import resume_deepseek_v7 as recovery
             recovery.restore(args.continue_from, out, identity, extend=extending, resume_final=args.resume_final)
         backend.CLIENT = backend.Client(out / 'api', args.request_limit,
             rpm=60 if args.paid_run else 15, paid=args.paid_run, budget=args.budget,

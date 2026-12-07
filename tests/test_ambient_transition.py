@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import Mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import switch_deepseek_ambient_v7 as transition
-import openrouter_deepseek_v7 as backend
+from openrouter_replication import switch_deepseek_ambient_v7 as transition
+from openrouter_replication import openrouter_deepseek_v7 as backend
 
 
 class AmbientTransition(unittest.TestCase):

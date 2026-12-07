@@ -57,7 +57,7 @@ See `docs/qwen-v7-replication.md`. Do not monitor unless asked.
 
 Qwen v7 pair 0 is complete (eight cells, thinking on only), not the full six-pair study.
 `docs/qwen-v7-1pair-analysis.md` reports descriptive comparisons with explicit sample sizes.
-`export_qwen_v7_1pair.py` creates unchanged session/call exports and corrected run metadata
+`openrouter_replication/export_qwen_v7_1pair.py` creates unchanged session/call exports and corrected run metadata
 under ignored `results/qwen_v7_1pair_export/v7_<info>_qwen38_1pair/`.
 Raw artifact records remain authoritative; no independent-pair uncertainty is estimable at n=1.
 
@@ -178,7 +178,7 @@ Everything here, and every "current proposal" above, is provisional. Before lock
 The user requested a thinking-on-only replication of the complete v7 Luna design
 on Qwen3.8 27B, with a smoke on qwen/qwen3.8-27b:free. This supersedes the historical
 closed-model-only restriction for this branch. No paid fallback, full-study launch,
-or resumption of the cancelled Ultra/v3 run is authorized. Use run_qwen_v7.py;
+or resumption of the cancelled Ultra/v3 run is authorized. Use openrouter_replication/run_qwen_v7.py;
 models still go through llm.py. Generated code must run in the isolated Docker
 grader. Details and explicit platform deviations: docs/qwen-v7-replication.md.
 

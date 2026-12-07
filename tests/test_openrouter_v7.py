@@ -7,8 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import openrouter_v7 as b
-from run_qwen_v7 import audit
+from openrouter_replication import openrouter_v7 as b
+from openrouter_replication.run_qwen_v7 import audit
 
 
 class OpenRouterV7(unittest.TestCase):

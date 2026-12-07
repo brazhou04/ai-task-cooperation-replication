@@ -46,7 +46,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -67,7 +67,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 0 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid ${{ inputs.recover_probe && '--continue-from results/deepinfra_v7_probe_prior' || '' }}
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 0 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid ${{ inputs.recover_probe && '--continue-from results/deepinfra_v7_probe_prior' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -103,7 +103,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -117,7 +117,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 1 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 1 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -153,7 +153,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -167,7 +167,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 2 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 2 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -203,7 +203,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -217,7 +217,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 3 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 3 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -253,7 +253,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -267,7 +267,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 4 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 4 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -303,7 +303,7 @@ jobs:
       - name: Offline tests and two-session validation
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
+          python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_offline
       - name: Prepare original dataset and isolated grader
         if: inputs.paid
         run: |
@@ -317,7 +317,7 @@ jobs:
         if: inputs.paid
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 5 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
+        run: python -I openrouter_replication/run_deepinfra_v7.py --phase "$RUN_PHASE" --pair-index 5 --paid-run --budget "$RUN_BUDGET" --out results/deepinfra_v7_paid --continue-from results/deepinfra_v7_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:

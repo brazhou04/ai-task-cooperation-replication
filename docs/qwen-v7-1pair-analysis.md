@@ -109,7 +109,7 @@ those templates do not describe the actual executed scope. Raw exports stay outs
 the repository transcript policy; download the linked artifact to reproduce them.
 
 ```powershell
-python -I export_qwen_v7_1pair.py --source results/qwen_v7_final_check/qwen_v7_replication1_chutes_remaining
+python -I openrouter_replication/export_qwen_v7_1pair.py --source results/qwen_v7_final_check/qwen_v7_replication1_chutes_remaining
 python -I analyze_queue.py results/qwen_v7_1pair_export/v7_none_qwen38_1pair/v7_none_qwen38_1pair
 ```
 

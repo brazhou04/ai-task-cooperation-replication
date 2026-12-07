@@ -52,12 +52,12 @@ randomness includes the thinking label, so display orders need not match across 
 
 ## Execution and checks
 
-Runner: `run_deepinfra_v7.py`. Transport: `openrouter_deepinfra_v7.py`, an isolated
+Runner: `openrouter_replication/run_deepinfra_v7.py`. Transport: `openrouter_replication/openrouter_deepinfra_v7.py`, an isolated
 copy of the reviewed budget/retry transport, so prior provider experiments do not
 change. Model registry: `configs/models_deepinfra_v7.json`.
 
 ```powershell
-python -I run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_validation_offline
+python -I openrouter_replication/run_deepinfra_v7.py --phase validation --offline --out results/deepinfra_v7_validation_offline
 ```
 
 Workflow: `.github/workflows/deepinfra-v7-matched.yml`. It defaults to offline

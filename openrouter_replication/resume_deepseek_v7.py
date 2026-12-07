@@ -2,7 +2,7 @@
 import json
 import shutil
 from pathlib import Path
-import openrouter_deepseek_v7 as b
+from openrouter_replication import openrouter_deepseek_v7 as b
 
 
 def restore(source, out, identity, extend=False, resume_final=False):

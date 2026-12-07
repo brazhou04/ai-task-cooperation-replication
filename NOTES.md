@@ -13,7 +13,7 @@ in [docs/qwen-v7-replication.md](docs/qwen-v7-replication.md). This is separate 
 the original completed Luna/Haiku data. Qwen pair 0 is now complete across all eight
 cells, thinking on only; the other five pairs have not been run. See the
 [1-pair descriptive analysis](docs/qwen-v7-1pair-analysis.md) and
-`export_qwen_v7_1pair.py` for v7-compatible exports explicitly named `1pair`.
+`openrouter_replication/export_qwen_v7_1pair.py` for v7-compatible exports explicitly named `1pair`.
 
 ## 1. Start here
 

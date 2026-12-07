@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import openrouter_deepinfra_v7 as b
-import run_deepinfra_v7 as runner
+from openrouter_replication import openrouter_deepinfra_v7 as b
+from openrouter_replication import run_deepinfra_v7 as runner
 
 
 class DeepInfra(unittest.TestCase):

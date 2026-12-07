@@ -41,7 +41,7 @@ jobs:
       - name: Resume final pair; preserve completed cells and cumulative ledger
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_deepseek_v7.py --through-pair 5 --resume-final --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
+        run: python -I openrouter_replication/run_deepseek_v7.py --through-pair 5 --resume-final --paid-run --provider sail-research/fp4 --budget 6 --request-limit 7200 --out results/deepseek_v7_sail_6pairs --continue-from results/deepseek_v7_chain_prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:

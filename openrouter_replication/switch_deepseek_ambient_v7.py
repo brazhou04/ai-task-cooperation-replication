@@ -2,8 +2,8 @@
 import copy
 import json
 import shutil
-import openrouter_deepseek_v7 as b
-from resume_deepseek_v7 import import_completed
+from openrouter_replication import openrouter_deepseek_v7 as b
+from openrouter_replication.resume_deepseek_v7 import import_completed
 
 
 def normalized(body):

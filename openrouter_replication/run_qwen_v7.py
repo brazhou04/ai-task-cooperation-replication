@@ -1,7 +1,7 @@
 """Run the v7 Qwen replication, or a separate two-session smoke; never paid fallback."""
 import sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import argparse
 import datetime
@@ -9,9 +9,10 @@ import json
 from types import SimpleNamespace
 import lcb
 import llm
+from openrouter_replication import manifest_source
 import queue_game as q
-import openrouter_v7 as backend
-from isolated_grader import Grader
+from openrouter_replication import openrouter_v7 as backend
+from openrouter_replication.isolated_grader import Grader
 
 CONDITIONS = ('none', 'earned', 'formula', 'full')
 ORIGINAL_AGENT = q.Agent
@@ -223,7 +224,7 @@ def main():
     identity = {'configs': configs, 'sessions': sessions, 'pairs': pairs, 'offline': args.offline,
                 'actual_model': selected_model, 'paid_run': args.paid_run, 'budget': args.budget,
                 'provider': args.provider if args.paid_run else None,
-                'sources': {p: backend.digest((ROOT / p).read_text(encoding='utf-8')) for p in sources},
+                'sources': {p: backend.digest(manifest_source(p).read_text(encoding='utf-8')) for p in sources},
                 'tickets': backend.digest(pool)}
     manifest = out / 'manifest.json'
     if manifest.exists():

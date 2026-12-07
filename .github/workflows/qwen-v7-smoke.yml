@@ -24,10 +24,10 @@ jobs:
       - name: Offline tests
         run: |
           python -I -m unittest discover -s tests -v
-          python -I run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
+          python -I openrouter_replication/run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
       - name: Free provider availability gate
         run: |
-          python -c "from openrouter_v7 import Client; Client('results/qwen_v7_smoke/api', 400).preflight()"
+          python -c "from openrouter_replication.openrouter_v7 import Client; Client('results/qwen_v7_smoke/api', 400).preflight()"
       - name: Prepare original tickets and isolated grader
         run: |
           mkdir -p data/livecodebench
@@ -36,12 +36,12 @@ jobs:
           python -I lcb.py --build
           sha256sum data/livecodebench/test*.jsonl > results/qwen_v7_smoke/dataset-sha256.txt
           docker pull python:3.12-slim
-          python -c "from isolated_grader import Grader; Grader('results/qwen_v7_smoke/grades').validate()"
+          python -c "from openrouter_replication.isolated_grader import Grader; Grader('results/qwen_v7_smoke/grades').validate()"
           python -I -m unittest discover -s tests -v
       - name: Smoke only - all information conditions and both arms
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: python -I run_qwen_v7.py --smoke --out results/qwen_v7_smoke --request-limit 400
+        run: python -I openrouter_replication/run_qwen_v7.py --smoke --out results/qwen_v7_smoke --request-limit 400
       - uses: actions/upload-artifact@v4
         if: always()
         with:

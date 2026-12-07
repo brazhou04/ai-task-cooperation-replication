@@ -7,14 +7,15 @@ from pathlib import Path
 import shutil
 import sys
 from types import SimpleNamespace
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import llm
+from openrouter_replication import manifest_source
 import lcb
 import queue_game as q
-import openrouter_deepinfra_v7 as backend
-from isolated_grader import Grader
-from run_deepseek_v7 import MemoryLog, audit as base_audit
+from openrouter_replication import openrouter_deepinfra_v7 as backend
+from openrouter_replication.isolated_grader import Grader
+from openrouter_replication.run_deepseek_v7 import MemoryLog, audit as base_audit
 
 CONDITIONS = ('none', 'earned', 'formula', 'full')
 MODES = ('on', 'off')
@@ -135,7 +136,7 @@ def main():
                 'sessions': sessions, 'pairs': total_pairs, 'capacity': 4, 'seed': 0,
                 'output_limits': {'work': 16000, 'probe': 4000}, 'budget': args.budget,
                 'offline': args.offline, 'tickets': backend.digest(pool),
-                'sources': {s: backend.digest((ROOT / s).read_text(encoding='utf-8')) for s in sources}}
+                'sources': {s: backend.digest(manifest_source(s).read_text(encoding='utf-8')) for s in sources}}
     args.out.mkdir(parents=True, exist_ok=True)
     manifest_path = args.out / 'manifest.json'
     if args.continue_from and not manifest_path.exists():

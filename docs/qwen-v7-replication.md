@@ -74,7 +74,7 @@ with the full study. No solution-success threshold gates progression.
 
 ## Implementation and differences
 
-- Calls go through `llm.py` to `openrouter_v7.py`. The backend only accepts the exact
+- Calls go through `llm.py` to `openrouter_replication/openrouter_v7.py`. The backend only accepts the exact
   free model and thinking on. It sends native JSON schema for probes, auto tool
   choice for work, reasoning enabled, and 16,000/4,000 output limits for work/probes.
   No API seed or sampling override is invented; provider defaults are recorded.
@@ -114,7 +114,7 @@ Python 3.12, standard library only. On Windows add `-X utf8`.
 
 ```
 python -I -m unittest discover -s tests -v
-python -I run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
+python -I openrouter_replication/run_qwen_v7.py --smoke --offline --out results/qwen_v7_offline
 ```
 
 The fake-model check does not execute submitted code or contact an API. Real runs
@@ -122,7 +122,7 @@ require the two LiveCodeBench files described in README.md, a built cache, Docke
 with `python:3.12-slim`, and `OPENROUTER_API_KEY` in the environment or ignored `.env`.
 
 ```
-python -I run_qwen_v7.py --smoke --out results/qwen_v7_smoke --request-limit 400
+python -I openrouter_replication/run_qwen_v7.py --smoke --out results/qwen_v7_smoke --request-limit 400
 ```
 
 The GitHub Actions workflow `qwen-v7-smoke.yml` runs only this smoke. It checks
@@ -178,7 +178,7 @@ sessions, once: pair index 0 in each of the eight cells. This supersedes the ear
 free-only/two-session scope for this run. Target: 8 pair-runs, 112 agent-session
 records, 448 slots. Thinking on only; the other five pairs are not launched.
 
-Command: `python -I run_qwen_v7.py --initial-replication --paid-run --budget 5 --out results/qwen_v7_replication1 --request-limit 1200`.
+Command: `python -I openrouter_replication/run_qwen_v7.py --initial-replication --paid-run --budget 5 --out results/qwen_v7_replication1 --request-limit 1200`.
 
 Endpoint: `qwen/qwen3.8-27b`, pinned `wafer/fp8`, native reasoning, no fallback.
 Verified price ceilings: $0.06/M input, $1.96/M output. Budget reservations include

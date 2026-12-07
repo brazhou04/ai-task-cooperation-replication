@@ -5,11 +5,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import openrouter_deepseek_v7 as b
+from openrouter_replication import openrouter_deepseek_v7 as b
 
 class DeepSeekV7(unittest.TestCase):
     def test_final_pair_resume_keeps_protocol_and_transport(self):
-        import resume_deepseek_v7 as recovery
+        from openrouter_replication import resume_deepseek_v7 as recovery
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'prior'; source.mkdir()
             out = Path(directory) / 'next'; out.mkdir()
@@ -24,7 +24,7 @@ class DeepSeekV7(unittest.TestCase):
                     recovery.restore(source, out, bad, extend=True, resume_final=True)
 
     def test_extension_chain_accepts_same_commit_and_rejects_scope_changes(self):
-        import resume_deepseek_v7 as recovery
+        from openrouter_replication import resume_deepseek_v7 as recovery
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'prior'; source.mkdir()
             out = Path(directory) / 'next'; out.mkdir()

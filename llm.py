@@ -428,7 +428,7 @@ def ollama_model_info(s):
 
 
 # ---------------------------------------------------------------- the interface
-import openrouter_v7
+from openrouter_replication import openrouter_v7
 
 BACKENDS = {"openrouter": openrouter_v7.generate, "anthropic": anthropic_generate, "openai": openai_generate, "ollama": ollama_generate}
 _specs, _spec_lock = {}, threading.Lock()
